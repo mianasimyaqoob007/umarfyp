@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brain Tumor AI | Model Results</title>
+  <meta name="description" content="CNN model performance metrics, accuracy, and confusion matrix for brain tumor classification." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="results">
+  <div class="page-shell">
+    <header class="navbar">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html"><span class="brand-mark"></span><span>Brain Tumor AI</span></a>
+        <button class="nav-toggle">☰</button>
+        <nav><ul class="nav-links">
+          <li><a class="nav-link" data-page="home"     href="index.html">Home</a></li>
+          <li><a class="nav-link" data-page="dataset"  href="dataset.html">Dataset</a></li>
+          <li><a class="nav-link" data-page="analysis" href="analysis.html">Analyze</a></li>
+          <li><a class="nav-link" data-page="results"  href="results.html">Results</a></li>
+          <li><a class="nav-link" data-page="compare"  href="compare.html">Compare</a></li>
+          <li><a class="nav-link" data-page="about"    href="about.html">About</a></li>
+        </ul></nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-header">
+        <div class="container">
+          <h1>Prediction Results</h1>
+          <p>Visual summary of selected MRI scan and the simulated model prediction output.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container results-layout">
+          
+          <!-- Left: Analyzed MRI -->
+          <article class="display-panel">
+            <h2 class="section-title">Analyzed MRI</h2>
+            <img id="resImage" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%230f172a' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2394a3b8' font-size='14' font-family='sans-serif'%3ENo image selected%3C/text%3E%3C/svg%3E" alt="Analyzed MRI" />
+          </article>
+
+          <!-- Right: Details -->
+          <div style="display:flex; flex-direction:column; gap:1rem;">
+            
+            <div style="background:var(--clr-surface2); border:1px solid var(--clr-border); padding:1.25rem; border-radius:var(--radius);">
+              <h3 style="font-size:.85rem; color:var(--clr-text); font-weight:700; margin-bottom:.2rem;">Scan ID</h3>
+              <div id="resId" style="color:var(--clr-muted); font-size:.95rem;">—</div>
+            </div>
+
+            <div style="background:var(--clr-surface2); border:1px solid var(--clr-border); padding:1.25rem; border-radius:var(--radius);">
+              <h3 style="font-size:.85rem; color:var(--clr-text); font-weight:700; margin-bottom:.2rem;">Predicted Result</h3>
+              <div id="resPredicted" style="color:var(--clr-muted); font-size:1.6rem; font-weight:800; margin-top:.25rem;">No prediction yet</div>
+            </div>
+
+            <div style="background:var(--clr-surface2); border:1px solid var(--clr-border); padding:1.25rem; border-radius:var(--radius);">
+              <h3 style="font-size:.85rem; color:var(--clr-text); font-weight:700; margin-bottom:.5rem;">Actual Label</h3>
+              <div id="resActual">—</div>
+            </div>
+
+            <div style="background:var(--clr-surface2); border:1px solid var(--clr-border); padding:1.25rem; border-radius:var(--radius);">
+              <h3 style="font-size:.85rem; color:var(--clr-text); font-weight:700; margin-bottom:.2rem;">Model Confidence</h3>
+              <div id="resConfidence" style="color:var(--clr-muted); font-size:.95rem;">—</div>
+            </div>
+
+            <a href="compare.html" class="btn btn-secondary" style="justify-content:center; padding:1rem; font-size:.95rem; font-weight:700; margin-top:.5rem;">Go to Comparison</a>
+
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <small>Brain Tumor Classification System &mdash; FYP &copy; <span id="year"></span></small>
+        <small style="color:var(--clr-muted)">Flask + TensorFlow Backend</small>
+      </div>
+    </footer>
+  </div>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/results.js"></script>
+</body>
+</html>

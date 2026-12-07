@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brain Tumor Detection System | Home</title>
+  <meta name="description" content="AI-powered brain tumor classification using CNN and MRI scans — Final Year Project demo." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="home">
+  <div class="page-shell">
+    <header class="navbar">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"></span>
+          <span>Brain Tumor AI</span>
+        </a>
+        <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+        <nav>
+          <ul class="nav-links">
+            <li><a class="nav-link" data-page="home"     href="index.html">Home</a></li>
+            <li><a class="nav-link" data-page="dataset"  href="dataset.html">Dataset</a></li>
+            <li><a class="nav-link" data-page="analysis" href="analysis.html">Analyze</a></li>
+            <li><a class="nav-link" data-page="results"  href="results.html">Results</a></li>
+            <li><a class="nav-link" data-page="compare"  href="compare.html">Compare</a></li>
+            <li><a class="nav-link" data-page="about"    href="about.html">About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="fade-in">
+            <h1>AI-Powered Brain Tumor Classification</h1>
+            <p>
+              A clinical-style frontend demo for MRI-based tumor screening. The system simulates a CNN workflow, helping users visualize dataset access, image analysis, prediction output, and comparison reporting.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="dataset.html">View Dataset</a>
+              <a class="btn btn-secondary" href="analysis.html">Analyze Image</a>
+            </div>
+          </div>
+          <div class="hero-figure fade-in" style="animation-delay:150ms">
+            <div style="background:var(--clr-surface);border:1px solid var(--clr-border);border-radius:20px;padding:2rem;display:flex;gap:1.5rem;box-shadow:var(--shadow-glow);align-items:center;">
+              <div style="width:200px;height:200px;background:#0f172a;border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;">
+                <!-- Abstract MRI graphic -->
+                <div style="width:140px;height:160px;background:#cbd5e1;border-radius:50%;position:relative;">
+                  <div style="position:absolute;top:10%;left:50%;transform:translateX(-50%);width:2px;height:140px;background:#94a3b8;"></div>
+                  <div style="position:absolute;top:40%;left:25%;width:20px;height:15px;background:#ef4444;border-radius:50%;"></div>
+                  <div style="position:absolute;bottom:10%;left:50%;transform:translateX(-50%);width:30px;height:40px;background:#94a3b8;border-radius:50%;"></div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:1rem;flex:1;">
+                <div style="background:#e0f2fe;padding:1rem;border-radius:8px;border:1px solid #bae6fd;">
+                  <div style="font-size:.75rem;color:#0284c7;font-weight:700;">Scan: MRI-003</div>
+                  <div style="font-size:.7rem;color:#64748b;">Predicted: Tumor</div>
+                </div>
+                <div style="background:#e0f2fe;padding:1rem;border-radius:8px;border:1px solid #bae6fd;">
+                  <div style="font-size:.75rem;color:#0284c7;font-weight:700;">Confidence</div>
+                  <div style="font-size:1.1rem;color:#0ea5e9;font-weight:800;">93.4%</div>
+                </div>
+                <div style="background:#d1fae5;padding:1rem;border-radius:8px;border:1px solid #a7f3d0;">
+                  <div style="font-size:.75rem;color:#059669;font-weight:700;">Status</div>
+                  <div style="font-size:1.1rem;color:#10b981;font-weight:800;">Match</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About This System -->
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">About This System</h2>
+          <p class="section-subtitle" style="max-width:800px;font-size:1rem;">
+            This application demonstrates how a Convolutional Neural Network (CNN) can assist in classifying brain MRI images into Tumor or No Tumor categories. It is designed for clear user manual documentation and FYP presentation scenarios.
+          </p>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section" style="padding-top:0;">
+        <div class="container">
+          <h2 class="section-title">Core Features</h2>
+          <div class="cards-grid" style="margin-top:1.5rem;">
+            <article class="card fade-in">
+              <h3>Dataset Viewing</h3>
+              <p>Explore labeled MRI scans in a structured card grid with consistent visual standards.</p>
+            </article>
+            <article class="card fade-in" style="animation-delay:80ms">
+              <h3>Image Analysis</h3>
+              <p>Select an MRI sample and run a simulated AI inference step with instant feedback.</p>
+            </article>
+            <article class="card fade-in" style="animation-delay:140ms">
+              <h3>Result Comparison</h3>
+              <p>Compare predicted and actual labels to check model behavior and classification accuracy.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="section" style="border-top:1px solid var(--clr-border)">
+        <div class="container">
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-subtitle">A simple, explainable flow designed for demo and user manual clarity.</p>
+          <div class="flow">
+            <article class="flow-step fade-in">
+              <span class="flow-index">1</span>
+              <h3>Open Dataset</h3>
+              <p>Inspect labeled MRI scans used for model demonstration.</p>
+            </article>
+            <article class="flow-step fade-in" style="animation-delay:80ms">
+              <span class="flow-index">2</span>
+              <h3>Select MRI</h3>
+              <p>Choose a scan and prepare it for AI analysis.</p>
+            </article>
+            <article class="flow-step fade-in" style="animation-delay:150ms">
+              <span class="flow-index">3</span>
+              <h3>Run Prediction</h3>
+              <p>System simulates CNN output as Tumor or No Tumor.</p>
+            </article>
+            <article class="flow-step fade-in" style="animation-delay:220ms">
+              <span class="flow-index">4</span>
+              <h3>Compare Output</h3>
+              <p>Evaluate agreement between actual and predicted labels.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <small>Brain Tumor Classification System &mdash; Final Year Project &copy; <span id="year"></span></small>
+        <small style="color:var(--clr-muted)">Powered by TensorFlow &amp; Flask</small>
+      </div>
+    </footer>
+  </div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

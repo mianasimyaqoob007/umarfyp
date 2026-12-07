@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Tumor Classification</title>
+    <style>
+        body {
+            text-align: center; /* align text to the center */
+            font-family: Arial, sans-serif; /* set a default font */
+        }
+        .container {
+            width: 90%; /* increased width for smaller screens */
+            max-width: 600px; /* limits width on larger screens */
+            margin: auto; /* auto margins for horizontal centering */
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3); /* add a shadow for depth */
+            border-radius: 10px; /* round the corners */
+            background-color: #f0f0f0; /* set a background color */
+            margin-top: 50px; /* adds some space at the top */
+            box-sizing: border-box; /* ensures padding doesn't affect width */
+        }
+        #testImage {
+            width: 100%; /* responsive width */
+            max-width: 500px; /* max width */
+            height: auto; /* maintain aspect ratio */
+            aspect-ratio: 1 / 1; /* keeps it square like before */
+            object-fit: cover; /* resize the image to cover the element's box */
+            border-radius: 10px; /* round the corners of the image */
+        }
+        #loadingIndicator {
+            display: none; /* hidden by default */
+            position: fixed; /* positioned relative to the viewport */
+            top: 50%; /* center vertically */
+            left: 50%; /* center horizontally */
+            transform: translate(-50%, -50%); /* adjust the position */
+            font-size: 2em; /* larger text */
+            color: #000; /* text color */
+            z-index: 1000; /* ensure it's on top */
+            background-color: rgba(255, 255, 255, 0.8); /* semi-transparent white background */
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 1em;
+            color: white;
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Brain Tumor Image Prediction</h1>
+        <img id="testImage" src="" alt="Test Image" style="display:none;">
+        <p id="actualLabel"></p>
+        <p id="predictedLabel"></p>
+        <button onclick="getNextImage()">Load Random Image</button>
+        
+        <hr style="margin: 20px 0;">
+        <h3>Or Upload Your Own MRI Image</h3>
+        <input type="file" id="imageUpload" accept=".png, .jpg, .jpeg, .bmp" style="margin-bottom: 10px;">
+        <br>
+        <button onclick="uploadImage()">Upload Image</button>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loadingIndicator">Loading...</div>
+    
+    <script>
+        function getNextImage() {
+            document.getElementById('loadingIndicator').style.display = 'block';
+
+            fetch('/get-random-image')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('testImage').style.display = 'inline-block';
+                    document.getElementById('testImage').src = data.image_path;
+                    document.getElementById('actualLabel').innerText = 'Actual Label: ' + data.actual_label;
+                    document.getElementById('predictedLabel').innerText = 'Predicted Label: ' + data.predicted_label + ' (' + data.confidence + '%)';
+                    document.getElementById('loadingIndicator').style.display = 'none';
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('loadingIndicator').style.display = 'none';
+                });
+        }
+
+        function uploadImage() {
+            const fileInput = document.getElementById('imageUpload');
+            if (fileInput.files.length === 0) {
+                alert("Please select an image file first.");
+                return;
+            }
+
+            const file = fileInput.files[0];
+            const formData = new FormData();
+            formData.append('file', file);
+
+            document.getElementById('loadingIndicator').style.display = 'block';
+
+            // Show preview of uploaded image
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('testImage').style.display = 'inline-block';
+                document.getElementById('testImage').src = e.target.result;
+            }
+            reader.readAsDataURL(file);
+
+            fetch('/upload-image', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('loadingIndicator').style.display = 'none';
+                if (data.error) {
+                    alert("Error: " + data.error);
+                    return;
+                }
+                document.getElementById('actualLabel').innerText = 'Actual Label: Uploaded Image';
+                document.getElementById('predictedLabel').innerText = 'Predicted Label: ' + data.predicted_label + ' (' + data.confidence + '%)';
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('loadingIndicator').style.display = 'none';
+                alert("An error occurred during upload.");
+            });
+        }
+
+        // load an image when the page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            getNextImage();
+        }, false);
+    </script>
+</body>
+</html>

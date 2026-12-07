@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brain Tumor AI | Analyze MRI</title>
+  <meta name="description" content="Upload or select a brain MRI scan for AI-based tumor classification." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="analysis">
+  <div class="page-shell">
+    <header class="navbar">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html"><span class="brand-mark"></span><span>Brain Tumor AI</span></a>
+        <button class="nav-toggle">☰</button>
+        <nav><ul class="nav-links">
+          <li><a class="nav-link" data-page="home"     href="index.html">Home</a></li>
+          <li><a class="nav-link" data-page="dataset"  href="dataset.html">Dataset</a></li>
+          <li><a class="nav-link" data-page="analysis" href="analysis.html">Analyze</a></li>
+          <li><a class="nav-link" data-page="results"  href="results.html">Results</a></li>
+          <li><a class="nav-link" data-page="compare"  href="compare.html">Compare</a></li>
+          <li><a class="nav-link" data-page="about"    href="about.html">About</a></li>
+        </ul></nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-header">
+        <div class="container">
+          <h1>Image Analysis</h1>
+          <p>Select a brain MRI image and simulate CNN-based prediction for tumor classification.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container analysis-layout">
+
+          <!-- Left: MRI Preview -->
+          <article class="display-panel">
+            <h2 class="section-title">Selected MRI Scan</h2>
+            <img id="previewImage" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%230f172a' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2394a3b8' font-size='14' font-family='sans-serif'%3ENo image selected%3C/text%3E%3C/svg%3E"
+                 alt="MRI Preview" style="min-height:260px" />
+          </article>
+
+          <!-- Right: Controls -->
+          <article class="display-panel">
+            <h2 class="section-title">Run Simulated CNN</h2>
+
+            <div style="margin-top: 1rem;">
+              <label for="mriUpload" style="display:block; font-size:.9rem; font-weight:700; color:var(--clr-text); margin-bottom:.5rem;">Upload your own MRI image</label>
+              <input type="file" id="mriUpload" accept="image/png, image/jpeg, image/jpg" style="width:100%; padding:.75rem; border:1px solid var(--clr-border); border-radius:8px; font-size:.9rem; font-family:var(--font); color:var(--clr-text); background:#fff;" />
+            </div>
+
+            <p style="margin-top:1.5rem; font-size:.9rem; font-weight:700; display:none;" id="actualLabelContainer">
+              Actual Label: <span id="actualBadge" class="badge badge-glioma" style="margin-left:.5rem; font-weight:800; font-size:.85rem; padding:.25rem .75rem;">Tumor</span>
+            </p>
+
+            <div style="margin-top:2rem; display:flex; gap:1rem;">
+              <button id="analyzeBtn" class="btn btn-primary" style="padding:.75rem 1.5rem; font-size:.95rem;">Analyze Image</button>
+              <a href="results.html" class="btn btn-secondary" style="padding:.75rem 1.5rem; font-size:.95rem;">Open Results Page</a>
+            </div>
+
+            <p id="analysisStatus" style="margin-top:1.5rem; font-size:.85rem; color:var(--clr-primary-h); font-weight:600;">Waiting for analysis...</p>
+
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <small>Brain Tumor Classification System &mdash; FYP &copy; <span id="year"></span></small>
+        <small style="color:var(--clr-muted)">Flask + TensorFlow Backend</small>
+      </div>
+    </footer>
+  </div>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/analysis.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brain Tumor System | About</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="about">
+  <div class="page-shell">
+    <header class="navbar">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"></span>
+      <span>Brain Tumor System</span>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a class="nav-link" data-page="home" href="index.html">Home</a></li>
+        <li><a class="nav-link" data-page="dataset" href="dataset.html">Dataset</a></li>
+        <li><a class="nav-link" data-page="analysis" href="analysis.html">Analyze</a></li>
+        <li><a class="nav-link" data-page="results" href="results.html">Results</a></li>
+        <li><a class="nav-link" data-page="compare" href="compare.html">Compare</a></li>
+        <li><a class="nav-link" data-page="about" href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+    <main>
+      <section class="page-header">
+        <div class="container">
+          <h1>About The System</h1>
+          <p>Documentation-ready explanation of purpose, technology, and data usage for user manual clarity.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container" style="display:flex; flex-direction:column; gap:1.5rem; max-width:1000px;">
+          <article class="card" style="padding:2rem;">
+            <h3 style="color:var(--clr-primary-h); margin-bottom:.75rem; font-size:1.1rem;">Project Purpose</h3>
+            <p style="color:var(--clr-muted); font-size:.95rem;">
+              This Brain Tumor Classification System frontend demonstrates the workflow of AI-assisted MRI screening. It is developed as an FYP showcase to communicate model interaction in a user-friendly interface.
+            </p>
+          </article>
+
+          <article class="card" style="padding:2rem;">
+            <h3 style="color:var(--clr-primary-h); margin-bottom:.75rem; font-size:1.1rem;">Technology Concept (CNN)</h3>
+            <p style="color:var(--clr-muted); font-size:.95rem;">
+              Convolutional Neural Networks (CNNs) learn visual features such as edges, texture patterns, and shape regions in MRI scans. In practice, these features help classify images into tumor and non-tumor groups.
+            </p>
+          </article>
+
+          <article class="card" style="padding:2rem;">
+            <h3 style="color:var(--clr-primary-h); margin-bottom:.75rem; font-size:1.1rem;">Dataset Explanation</h3>
+            <p style="color:var(--clr-muted); font-size:.95rem;">
+              The demo uses a hardcoded MRI-style dataset for UI demonstration. Each image is tagged as Tumor or No Tumor, enabling complete flow coverage from dataset inspection to prediction comparison.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+  <div class="container">
+    <small>Brain Tumor Classification System | Final Year Project (FYP) Demo | &copy; <span id="year"></span></small>
+  </div>
+</footer>
+  </div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

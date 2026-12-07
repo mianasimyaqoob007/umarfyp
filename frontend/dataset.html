@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brain Tumor System | Dataset</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="dataset">
+  <div class="page-shell">
+    <header class="navbar">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"></span>
+      <span>Brain Tumor System</span>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a class="nav-link" data-page="home" href="index.html">Home</a></li>
+        <li><a class="nav-link" data-page="dataset" href="dataset.html">Dataset</a></li>
+        <li><a class="nav-link" data-page="analysis" href="analysis.html">Analyze</a></li>
+        <li><a class="nav-link" data-page="results" href="results.html">Results</a></li>
+        <li><a class="nav-link" data-page="compare" href="compare.html">Compare</a></li>
+        <li><a class="nav-link" data-page="about" href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+    <main>
+      <section class="page-header">
+        <div class="container">
+          <h1>MRI Dataset Viewer</h1>
+          <p>Review hardcoded MRI samples with clinically inspired labels for demonstration of model input data.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">Labeled MRI Samples</h2>
+          <p class="section-subtitle">All cards use consistent dimensions and only brain MRI-themed images.</p>
+          <div class="dataset-grid" id="datasetGrid"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+  <div class="container">
+    <small>Brain Tumor Classification System | Final Year Project (FYP) Demo | &copy; <span id="year"></span></small>
+  </div>
+</footer>
+  </div>
+  <script src="assets/js/dataset.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
