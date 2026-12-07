@@ -1,3 +1,5 @@
 brain_tumor_data
 __pycache__/
 *.pyc
+
+.vercel
