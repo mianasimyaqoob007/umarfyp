@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index"
+    }
+  ],
+  "functions": {
+    "api/index.py": {
+      "excludeFiles": "{models/brain_tumor_cnn_classifier.keras,models/CNN_weights.pkl,models/CNN_structure.json,tumor-classification-cnn.ipynb,templates/**,README.md,start.bat}"
+    }
+  }
+}

@@ -1,12 +1,18 @@
 from flask import Flask, request, jsonify, render_template, url_for, send_from_directory
 import numpy as np
 from PIL import Image
-import tensorflow as tf
 import os
 import random
 import logging
-import pickle
 import io
+
+try:
+    from ai_edge_litert.interpreter import Interpreter as TFLiteInterpreter
+    TF_FRAMEWORK = "LiteRT (ai-edge-litert)"
+except ImportError:
+    import tensorflow as tf
+    TFLiteInterpreter = tf.lite.Interpreter
+    TF_FRAMEWORK = f"TensorFlow {tf.__version__}"
 
 # initialize logger
 logging.basicConfig(level=logging.INFO)
@@ -40,7 +46,7 @@ def load_model():
     try:
         # Load lightweight TFLite model ONCE globally
         tflite_path = os.path.join(script_dir, 'models', 'model.tflite')
-        interpreter = tf.lite.Interpreter(model_path=tflite_path)
+        interpreter = TFLiteInterpreter(model_path=tflite_path)
         interpreter.allocate_tensors()
         
         CNN = interpreter
@@ -68,7 +74,7 @@ def get_model_prediction(image_input):
     """Return predicted class label and confidence scores."""
     load_model()
     if CNN is None:
-        return None, None
+        return None, None, None
     try:
         img_array = preprocess_image(image_input)
         
@@ -182,7 +188,7 @@ def model_info():
         'classes': CLASS_LABELS,
         'optimizer': 'Adamax',
         'loss': 'Categorical Cross-Entropy',
-        'framework': f'TensorFlow {tf.__version__}',
+        'framework': TF_FRAMEWORK,
         # Reported accuracy from original training
         'test_accuracy': 95.2,
         'train_accuracy': 98.7,
